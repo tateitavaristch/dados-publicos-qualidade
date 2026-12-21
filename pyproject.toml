@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dados-publicos-qualidade"
+version = "0.1.0"
+description = "Data-quality auditor for Brazilian federal open data — completeness, duplicates, formats, orphan keys and freshness, score per dimension"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+dados-publicos-qualidade = "dados_publicos_qualidade.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dados_publicos_qualidade = ["checks.json"]
